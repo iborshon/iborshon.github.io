@@ -78,8 +78,9 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
 .cover .actions { width: max-content; max-width: 88vw; }
 .cover h1 { max-width: 5.2em; font-size: var(--huge); font-size: clamp(4rem, min(9.6vw, 16.5svh), 9.5rem); line-height: 0.9; }   /* smaller on short screens, so the buttons stay in view */
 .cover .name { font-size: clamp(1.75rem, 2.5vw, 2.5rem); }
-.cover .who { max-width: clamp(17rem, 28vw, 25rem); font-size: 1.125rem; line-height: 1.5; }
+.cover .who { max-width: clamp(21.5rem, 28vw, 25rem); font-size: 1.125rem; line-height: 1.5; }
 .cover .status { margin-top: 0.5rem; }
+.cover .status b { display: block; font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; font-weight: 550; }
 
 /* .reader: a picture, what can be read from it, and a line you can drag between them */
@@ -95,7 +96,7 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
 .cover .reader { position: absolute; z-index: 1; top: 5rem; bottom: 0; right: 1.5vw; aspect-ratio: 62 / 57; }
 .credit { position: absolute; z-index: 3; right: 1rem; bottom: 1.1rem; max-width: 10.75rem; font-size: 0.875rem; line-height: 1.4; pointer-events: none; }
 
-@media (max-height: 680px) { .credit { max-width: 9.5rem; font-size: 0.8125rem; } .cover .who { max-width: 26rem; } }
+@media (max-height: 680px) { .credit { max-width: 9.5rem; font-size: 0.8125rem; } .cover .who { max-width: 26rem; } .cover h1 { font-size: clamp(4rem, min(9.6vw, 15svh), 9.5rem); } }
 
 /* ---------- If you have one minute ---------- */
 
