@@ -1,3 +1,13 @@
+// Runs something once, when an element comes near the visible part of the page.
+function when(element, margin, run) {
+  if (!('IntersectionObserver' in window)) return run();
+  new IntersectionObserver(function (seen, watcher) {
+    if (!seen[0].isIntersecting) return;
+    watcher.disconnect();
+    run();
+  }, { rootMargin: margin }).observe(element);
+}
+
 // 1. The line: move it to turn a picture into what can be read from it.
 //    It follows the mouse. On a touch screen, drag it. With a keyboard, use the arrow keys.
 document.querySelectorAll('.reader').forEach(function (reader) {
@@ -12,13 +22,19 @@ document.querySelectorAll('.reader').forEach(function (reader) {
     range.value = +range.value + by;
     show();
   });
-  range.addEventListener('pointermove', function (e) {
-    if (e.pointerType !== 'mouse' || e.buttons) return;
-    var box = range.getBoundingClientRect();
+  var down = null;
+  reader.addEventListener('pointerdown', function (e) { down = e; });
+  function follow(e) {
+    // a finger moving up or down is scrolling the page, not moving the line
+    if (e.type === 'pointermove' && e.pointerType !== 'mouse' && down &&
+        Math.abs(e.clientX - down.clientX) <= Math.abs(e.clientY - down.clientY)) return;
+    var box = reader.getBoundingClientRect();
     touched = true;
     range.value = 100 * (e.clientX - box.left) / box.width;
     show();
-  });
+  }
+  reader.addEventListener('pointermove', follow);   // mouse over it, or a finger dragging sideways
+  reader.addEventListener('click', follow);         // a tap
   show();
 
   // On the cover, the line sweeps in once to show that it moves.
@@ -50,13 +66,7 @@ if (wall) {
     tiles.push(tile);
   }
   // fetch the pictures only when the wall is about to scroll into view
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (seen, watcher) {
-      if (!seen[0].isIntersecting) return;
-      wall.classList.add('near');
-      watcher.disconnect();
-    }, { rootMargin: '900px' }).observe(wall);
-  } else wall.classList.add('near');
+  when(wall, '900px', function () { wall.classList.add('near'); });
 
   var all = false;
   var light = function (e) {
@@ -77,11 +87,8 @@ if (wall) {
 
 // 3. The number: 308 amber dots first, then all 34,321 once it scrolls into view.
 var number = document.querySelector('.number');
-if (number && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (number && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   number.classList.add('waiting');
-  new IntersectionObserver(function (seen, watcher) {
-    if (!seen[0].isIntersecting) return;
-    number.classList.replace('waiting', 'counted');
-    watcher.disconnect();
-  }, { threshold: 0.45 }).observe(number);
+  when(number, '900px', function () { number.querySelector('.rest img').loading = 'eager'; });   // have it ready
+  when(number, '0px 0px -40% 0px', function () { number.classList.replace('waiting', 'counted'); });
 }
