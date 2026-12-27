@@ -100,7 +100,6 @@ a:hover { text-decoration-thickness: 2px; }
 .intro .lead { margin-top: 2.5rem; max-width: 21em; font-size: var(--large); line-height: 1.32; letter-spacing: -0.005em; }
 .intro .role { margin-top: 1.5rem; max-width: 30em; color: var(--gray); }
 .portrait { width: min(100%, 24rem); height: auto; }
-.portrait, .photo { filter: grayscale(1); }      /* delete this line to show both photographs in color */
 
 .links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; margin-top: 2rem; font: 500 0.9375rem/1.5 var(--sans); }
 
