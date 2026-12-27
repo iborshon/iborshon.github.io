@@ -49,7 +49,7 @@
   </div>
 
   <div class="reader" data-sweep>
-    <img src="images/crystal.webp" width="1240" height="1140" fetchpriority="high" alt="Electron microscope image of an oxide nanoparticle: glowing amber columns of atoms on black.">
+    <img src="images/crystal.webp" srcset="images/crystal-840.webp 840w, images/crystal.webp 1240w" sizes="(max-width: 860px) 112vw, 62rem" width="1240" height="1140" fetchpriority="high" alt="Electron microscope image of an oxide nanoparticle: glowing amber columns of atoms on black.">
     <div class="reading"><picture><source media="(max-width: 700px)" srcset="images/counts-phone.svg"><img src="images/counts.svg" width="1240" height="1140" alt="The same nanoparticle with every column of atoms replaced by the number of metal atoms in it, from 1 at the edge to 20 in the middle."></picture></div>
     <input type="range" min="0" max="100" step="0.1" value="56" aria-label="Move the line to turn atoms into their counts">
     <span class="line"><span class="grip"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span></span>
@@ -60,7 +60,7 @@
 <main>
 
 <section class="minute white" id="minute">
-  <img class="portrait" src="images/portrait-1300.webp" srcset="images/portrait-700.webp 700w, images/portrait-1300.webp 1300w" sizes="(max-width: 860px) 100vw, 42vw" width="1300" height="1664" alt="Ishraque Zaman Borshon">
+  <img class="portrait" src="images/portrait-1300.webp" srcset="images/portrait-700.webp 700w, images/portrait-1300.webp 1300w" sizes="(max-width: 860px) 100vw, 42vw" width="1300" height="1664" loading="lazy" alt="Ishraque Zaman Borshon">
   <div>
     <h2>If you have one minute</h2>
     <dl class="facts">
@@ -68,7 +68,7 @@
       <div><dt>Looking for</dt><dd>Roles in applied machine learning research, materials and battery AI, scientific software, and thermal-energy systems</dd></div>
       <div><dt>Good at</dt><dd>Computer vision when real labeled images are scarce, and measuring how far to trust the answer</dd></div>
       <div><dt>Works in</dt><dd>Python, PyTorch, TensorFlow, OpenCV, scikit-learn, GPU clusters, Docker, Git</dd></div>
-      <div><dt>Has built</dt><dd>Commercial engineering software (as co-developer), an open library of 34,321 g-functions, and a heat loss predictor that runs on the web</dd></div>
+      <div><dt>Has built</dt><dd>Commercial engineering software (as <span class="nb">co-developer</span>), an open library of 34,321 <span class="nb">g-functions</span>, and a heat loss predictor that runs on the web</dd></div>
       <div><dt>Has worked with</dt><dd>Oak Ridge National Laboratory, NREL, and the University of Illinois Chicago</dd></div>
       <div><dt>Has published</dt><dd>Four first-author journal articles</dd></div>
     </dl>
@@ -79,11 +79,11 @@
   <div class="split-head">
     <h2>Every frame hides two crystals.</h2>
     <div class="say">
-      <p>Point at one, or tap it, to see them. I trained Vision Transformer, U-Net, and Mask R-CNN models on about 4,200 simulated images like these, to measure defects and interfaces inside lithium-ion batteries. Real images are noisy too, and few of them are labeled.</p>
+      <p>Point at one, or tap it, to see them. I trained Vision Transformer, <span class="nb">U-Net</span>, and <span class="nb">Mask R-CNN</span> models on about 4,200 simulated images like these, to measure defects and interfaces inside lithium-ion batteries. Real images are noisy too, and few of them are labeled.</p>
       <p><a href="research.html#batteries">How it works</a></p>
     </div>
   </div>
-  <div class="wall" role="img" aria-label="A wall of noisy microscope frames. Some show their hidden answer: one amber crystal and one white crystal, with a gap between them."></div>
+  <div class="wall" role="img" aria-label="A wall of noisy microscope frames. Some show their hidden answer: one amber crystal and one white crystal, with a gap between them."><noscript><img src="images/frames.webp" width="1728" height="720" alt=""></noscript></div>
   <div class="wall-foot">
     <p class="key"><b style="background:#ffb000"></b>lithium oxide <b style="background:#fff"></b>lithium hydroxide</p>
     <button class="plain show-all" type="button" aria-pressed="false">Show every answer</button>
@@ -95,7 +95,7 @@
     <h2>Hours of simulation, answered in milliseconds.</h2>
     <div class="say">
       <p>How much heat does a solar receiver lose? I combined experiments on a real one with 3D simulation, then trained models on the simulations. They predict its heat loss with under 1% error.</p>
-      <p><a href="https://ishraque2008-random-forest-heat-transfer-main-7jxm2v.streamlit.app">Try the web tool</a> or <a href="research.html#solar">read more</a></p>
+      <p><a href="https://ishraque2008-random-forest-heat-transfer-main-7jxm2v.streamlit.app">Try the web tool</a> or <a href="research.html#solar">see the experiment</a></p>
     </div>
   </div>
   <img src="images/solar-dish.webp" width="406" height="665" loading="lazy" alt="A tall solar concentrator dish on a golden steel frame, seen from the side under a clear blue sky.">
@@ -103,14 +103,14 @@
 
 <section class="spread number-spread black">
   <div class="number" aria-hidden="true">
-    <picture><source media="(max-width: 700px)" srcset="images/number-phone-first.png"><img src="images/number-first.png" width="2700" height="1062" loading="lazy" alt=""></picture>
-    <picture class="rest"><source media="(max-width: 700px)" srcset="images/number-phone.png"><img src="images/number.png" width="2700" height="1062" loading="lazy" alt=""></picture>
+    <picture><source media="(max-width: 700px)" srcset="images/number-phone-first.png"><img src="images/number-first.png" width="2860" height="1210" loading="lazy" alt=""></picture>
+    <picture class="rest"><source media="(max-width: 700px)" srcset="images/number-phone.png"><img src="images/number.png" width="2860" height="1210" loading="lazy" alt=""></picture>
   </div>
   <div class="split-head">
     <h2><span class="unseen">34,321 </span>ways to drill for heat.</h2>
     <div class="say">
-      <p>A ground heat exchanger warms and cools a building through a field of boreholes. I generated and published an open library of g-functions, their thermal response, for 34,321 layouts. The number is drawn with one dot for each.</p>
-      <p>GLHEPro, the commercial design software I co-developed, went from 308 layouts to more than 34,000. Those 308 are the amber dots.</p>
+      <p>A ground heat exchanger warms and cools a building through a field of boreholes. I generated and published an open library of <span class="nb">g-functions</span>, their thermal response, for 34,321 layouts. The number is drawn with one dot for each.</p>
+      <p>GLHEPro, the commercial design software I <span class="nb">co-developed</span>, went from 308 layouts to more than 34,000. Those 308 are the amber dots.</p>
     </div>
   </div>
 </section>

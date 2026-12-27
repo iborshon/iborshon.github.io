@@ -49,6 +49,15 @@ if (wall) {
     wall.append(tile);
     tiles.push(tile);
   }
+  // fetch the pictures only when the wall is about to scroll into view
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (seen, watcher) {
+      if (!seen[0].isIntersecting) return;
+      wall.classList.add('near');
+      watcher.disconnect();
+    }, { rootMargin: '900px' }).observe(wall);
+  } else wall.classList.add('near');
+
   var all = false;
   var light = function (e) {
     var tile = document.elementFromPoint(e.clientX, e.clientY);

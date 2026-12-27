@@ -41,12 +41,12 @@
 <article class="project black" id="oxides">
   <figure>
     <div class="reader">
-      <img src="images/crystal.webp" width="1240" height="1140" alt="Electron microscope image of an oxide nanoparticle: glowing amber columns of atoms on black.">
+      <img src="images/crystal.webp" srcset="images/crystal-840.webp 840w, images/crystal.webp 1240w" sizes="(max-width: 860px) 100vw, 50vw" width="1240" height="1140" alt="Electron microscope image of an oxide nanoparticle: glowing amber columns of atoms on black.">
       <div class="reading"><picture><source media="(max-width: 700px)" srcset="images/counts-phone.svg"><img src="images/counts.svg" width="1240" height="1140" alt="The same nanoparticle with every column of atoms replaced by the number of metal atoms in it."></picture></div>
       <input type="range" min="0" max="100" step="0.1" value="50" aria-label="Move the line to turn atoms into their counts">
       <span class="line"><span class="grip"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span></span>
     </div>
-    <figcaption>Move the line. The HAADF-STEM image was simulated for this page and is not a figure from the paper. The numbers are counted from the same atomic model.</figcaption>
+    <figcaption>Move the line. The <span class="nb">HAADF-STEM</span> image was simulated for this page and is not a figure from the paper. The numbers are counted from the same atomic model.</figcaption>
   </figure>
   <div>
     <h2>Counting atoms in high-entropy oxides</h2>
@@ -65,7 +65,7 @@
     <p class="where"><a href="https://doi.org/10.1002/admi.202500558">Advanced Materials Interfaces, 2025</a> <a href="https://github.com/ishraque2008/Deep-Learning-SEI">Code</a></p>
     <dl class="steps">
       <div><dt>Problem</dt><dd>Experimental images of the solid-electrolyte interphase are noisy and low in contrast, and too few of them are labeled to train a model in the usual way.</dd></div>
-      <div><dt>What I did</dt><dd>I trained Vision Transformer, U-Net, and Mask R-CNN models on about 4,200 simulated images, where simulation supplies the correct label for every frame.</dd></div>
+      <div><dt>What I did</dt><dd>I trained Vision Transformer, <span class="nb">U-Net</span>, and <span class="nb">Mask R-CNN</span> models on about 4,200 simulated images, where simulation supplies the correct label for every frame.</dd></div>
       <div><dt>Result</dt><dd>The models quantify defects, interfaces, and heterogeneity in the interphase of lithium-ion batteries, which supports the analysis of degradation.</dd></div>
     </dl>
   </div>
@@ -73,7 +73,7 @@
     <div class="reader">
       <img src="images/frame.webp" width="1200" height="1200" loading="lazy" alt="Simulated microscope image of two small crystals, barely visible under heavy noise.">
       <div class="reading"><img src="images/frame-names.svg" width="240" height="240" loading="lazy" alt="The same frame with each crystal filled by its name, lithium oxide above and lithium hydroxide below, and the words grain boundary between them."></div>
-      <input type="range" min="0" max="100" step="0.1" value="50" aria-label="Move the line to turn noise into named crystals">
+      <input type="range" min="0" max="100" step="0.1" value="34" aria-label="Move the line to turn noise into named crystals">
       <span class="line"><span class="grip"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span></span>
     </div>
     <figcaption>Move the line. One simulated HRTEM frame from the project&rsquo;s <a href="https://github.com/vyurkivua/Deep-Learning-SEI-GBs">public sample data</a>, and its label.</figcaption>
@@ -100,7 +100,7 @@
   <h2>Also</h2>
   <ul class="entries">
     <li><p class="when">Paper</p><div><h3>Grain boundaries in multi-principal-element alloys</h3><p>I combined microscopy data with DFT to study how grain boundaries evolve, and what that means for phase stability and structural complexity.</p><p class="meta"><a href="https://doi.org/10.1016/j.commatsci.2025.114628">Computational Materials Science, 2026</a></p></div></li>
-    <li><p class="when">Software</p><div><h3>GLHEPro 5.04 and 5.1</h3><p>Commercial design software for ground loop heat exchangers. As co-developer, I extended it from 308 borefield configurations to more than 34,000.</p></div></li>
+    <li><p class="when">Software</p><div><h3>GLHEPro 5.04 and 5.1</h3><p>Commercial design software for ground loop heat exchangers. As <span class="nb">co-developer</span>, I extended it from 308 borefield configurations to more than 34,000.</p></div></li>
     <li><p class="when">Software</p><div><h3>EXAFS Explorer</h3><p>A browser-based pipeline for EXAFS data reduction with interactive visualization, validated against Larch.</p><p class="meta"><a href="https://github.com/ishraque2008/drxas-exafs-explorer">Code</a></p></div></li>
     <li><p class="when">Software</p><div><h3>GHEDesigner</h3><p>An open-source borehole field design tool distributed by NREL. I contributed validation work.</p><p class="meta"><a href="https://github.com/BETSRG/GHEDesigner">Code</a></p></div></li>
   </ul>
