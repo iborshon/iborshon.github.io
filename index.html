@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ishraque Zaman Borshon | Deep learning for electron microscopy</title>
-<meta name="description" content="PhD candidate at the University of Arizona. I train neural networks on simulated electron microscope images, then use them to measure atoms in real ones.">
+<meta name="description" content="I teach neural networks to count atoms. PhD candidate at the University of Arizona, finishing Spring 2027. Machine learning, microscopy, scientific software.">
 <link rel="canonical" href="https://iborshon.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ishraque Zaman Borshon">
-<meta property="og:description" content="Deep learning for atomic-scale electron microscopy of batteries and high-entropy materials.">
+<meta property="og:description" content="I teach neural networks to count atoms. PhD, University of Arizona, Spring 2027.">
 <meta property="og:url" content="https://iborshon.github.io/">
 <meta property="og:image" content="https://iborshon.github.io/images/share.png">
-<meta property="og:image:alt" content="Left half: atoms in a simulated electron microscope image. Right half: the same crystal, with each column of atoms replaced by the number of atoms in it.">
+<meta property="og:image:alt" content="I teach neural networks to count atoms. An amber crystal on black, half of its atoms replaced by numbers.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-caslon-condensed.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>
@@ -23,109 +24,122 @@
                 '#pubs': 'publications.html', '#experience': 'cv.html#experience', '#skills': 'cv.html#methods' };
   if (moved[location.hash]) location.replace(moved[location.hash]);
 </script>
+<script src="site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#minute">Skip to content</a>
 
-<header class="top halves">
-  <p>University of Arizona, Tucson</p>
-  <nav aria-label="Main">
+<header class="cover black">
+  <nav class="nav" aria-label="Main">
+    <a class="name" href="./" aria-label="Ishraque Zaman Borshon, home">Ishraque Zaman Borshon</a>
     <ul>
       <li><a href="research.html">Research</a></li>
       <li><a href="publications.html">Publications</a></li>
       <li><a href="cv.html">CV</a></li>
+      <li><a class="button" href="mailto:ishraque@arizona.edu">Email me</a></li>
     </ul>
   </nav>
+
+  <div class="cover-text">
+    <h1>I teach neural networks to count atoms.</h1>
+    <div class="who">
+      <p>I train them on simulated electron microscope images, then use them to measure real ones. PhD candidate, University of Arizona, finishing Spring 2027.</p>
+      <p class="actions"><a class="button" href="cv_ishraque_zaman_borshon.pdf">Download my CV</a> <a href="#minute">Read the one-minute version</a></p>
+    </div>
+  </div>
+
+  <div class="reader" data-sweep>
+    <img src="images/crystal.webp" width="1240" height="1140" fetchpriority="high" alt="Electron microscope image of an oxide nanoparticle: glowing amber columns of atoms on black.">
+    <div class="reading"><picture><source media="(max-width: 700px)" srcset="images/counts-phone.svg"><img src="images/counts.svg" width="1240" height="1140" alt="The same nanoparticle with every column of atoms replaced by the number of metal atoms in it, from 1 at the edge to 20 in the middle."></picture></div>
+    <input type="range" min="0" max="100" step="0.1" value="56" aria-label="Move the line to turn atoms into their counts">
+    <span class="line"><span class="grip"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span></span>
+  </div>
+  <p class="credit">Move the line. Each number counts the metal atoms in one column. Microscope image simulated for this page.</p>
 </header>
 
-<main id="main">
+<main>
 
-<section class="intro halves">
+<section class="minute white" id="minute">
+  <img class="portrait" src="images/portrait-1300.webp" srcset="images/portrait-700.webp 700w, images/portrait-1300.webp 1300w" sizes="(max-width: 860px) 100vw, 42vw" width="1300" height="1664" alt="Ishraque Zaman Borshon">
   <div>
-    <h1>Ishraque Zaman Borshon</h1>
-    <p class="lead">I train neural networks on simulated electron microscope images, then use them to measure atoms in real ones.</p>
-    <p class="role">PhD candidate in Aerospace and Mechanical Engineering, advised by Dr. Vitaliy Yurkiv. PhD expected Spring 2027.</p>
-    <ul class="links">
-      <li><a href="cv_ishraque_zaman_borshon.pdf">CV (PDF)</a></li>
-      <li><a href="https://scholar.google.com/citations?user=itxzK7sAAAAJ&amp;hl=en">Google Scholar</a></li>
-      <li><a href="https://github.com/ishraque2008/">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/borshon/">LinkedIn</a></li>
-      <li><a href="https://orcid.org/0009-0005-6489-9347">ORCID</a></li>
-      <li><a href="https://www.researchgate.net/profile/Ishraque-Zaman-Borshon">ResearchGate</a></li>
-      <li><a href="mailto:ishraque@arizona.edu">Email</a></li>
-    </ul>
-  </div>
-  <div>
-    <img class="portrait" src="images/portrait-800.webp" srcset="images/portrait-400.webp 400w, images/portrait-600.webp 600w, images/portrait-800.webp 800w" sizes="(max-width: 760px) 240px, 384px" fetchpriority="high" width="800" height="1000" alt="Ishraque Zaman Borshon">
+    <h2>If you have one minute</h2>
+    <dl class="facts">
+      <div><dt>Finishing</dt><dd>PhD in Aerospace and Mechanical Engineering, University of Arizona, Spring 2027</dd></div>
+      <div><dt>Looking for</dt><dd>Roles in applied machine learning research, materials and battery AI, scientific software, and thermal-energy systems</dd></div>
+      <div><dt>Good at</dt><dd>Computer vision when real labeled images are scarce, and measuring how far to trust the answer</dd></div>
+      <div><dt>Works in</dt><dd>Python, PyTorch, TensorFlow, OpenCV, scikit-learn, GPU clusters, Docker, Git</dd></div>
+      <div><dt>Has built</dt><dd>Commercial engineering software (as co-developer), an open library of 34,321 g-functions, and a heat loss predictor that runs on the web</dd></div>
+      <div><dt>Has worked with</dt><dd>Oak Ridge National Laboratory, NREL, and the University of Illinois Chicago</dd></div>
+      <div><dt>Has published</dt><dd>Four first-author journal articles</dd></div>
+    </dl>
   </div>
 </section>
 
-<section aria-labelledby="work">
-  <h2 class="section-title" id="work">Selected work</h2>
-
-  <article class="work">
-    <figure>
-      <div class="pair">
-        <img src="images/heo-image.webp" width="1200" height="1200" alt="Simulated electron microscope image of an oxide nanoparticle: rows of bright atomic columns on black.">
-        <img src="images/heo-reading.svg" width="600" height="600" alt="The other half of the same nanoparticle, with every atomic column replaced by the number of metal atoms in it, from 20 near the center down to 3 at the edge.">
-      </div>
-      <figcaption class="two">
-        <p>An oxide nanoparticle. HAADF-STEM image, simulated for this page.</p>
-        <p>The number of metal atoms in each column.</p>
-      </figcaption>
-    </figure>
-    <div class="text halves">
-      <h3><a href="research.html#oxides">Counting atoms in <span class="nb">high-entropy</span> oxides</a></h3>
-      <div>
-        <p>Trained on 10,000 simulated images, the models predict the height and elemental composition of atomic columns in experimental ones.</p>
-        <p class="venue"><i>npj Computational Materials</i>, 2024</p>
-      </div>
+<section class="spread wall-spread black">
+  <div class="split-head">
+    <h2>Every frame hides two crystals.</h2>
+    <div class="say">
+      <p>Point at one, or tap it, to see them. I trained Vision Transformer, U-Net, and Mask R-CNN models on about 4,200 simulated images like these, to measure defects and interfaces inside lithium-ion batteries. Real images are noisy too, and few of them are labeled.</p>
+      <p><a href="research.html#batteries">How it works</a></p>
     </div>
-  </article>
-
-  <article class="work">
-    <figure>
-      <div class="pair same">
-        <img src="images/sei-image.webp" width="1200" height="1200" loading="lazy" alt="Simulated microscope image of two small crystals, barely visible under heavy noise.">
-        <img src="images/sei-reading.svg" width="240" height="240" loading="lazy" alt="The same frame with each crystal filled by its name, lithium oxide above and lithium hydroxide below, and the words grain boundary between them.">
-      </div>
-      <figcaption class="two">
-        <p>Two crystals under noise. Simulated HRTEM frame.</p>
-        <p>The same frame, labeled.</p>
-      </figcaption>
-    </figure>
-    <div class="text halves">
-      <h3><a href="research.html#batteries">Naming the grains in a battery interphase</a></h3>
-      <div>
-        <p>Models trained on about 4,200 simulated images quantify defects, interfaces, and heterogeneity in the solid-electrolyte interphase of lithium-ion batteries.</p>
-        <p class="venue"><i>Advanced Materials Interfaces</i>, 2025</p>
-      </div>
-    </div>
-  </article>
-
-  <article class="work halves">
-    <div><img class="photo" src="images/solar-dish.webp" width="406" height="665" loading="lazy" alt="A tall solar concentrator dish on a steel frame, seen from the side under a clear sky."></div>
-    <div class="low">
-      <h3><a href="research.html#solar">Predicting heat loss from a solar receiver</a></h3>
-      <p>Experiments and 3D simulations of a cavity receiver. Models trained on the simulations predict its heat loss with under 1% error.</p>
-      <p class="venue"><i>Solar Energy</i>, 2026, and a web tool</p>
-    </div>
-  </article>
+  </div>
+  <div class="wall" role="img" aria-label="A wall of noisy microscope frames. Some show their hidden answer: one amber crystal and one white crystal, with a gap between them."></div>
+  <div class="wall-foot">
+    <p class="key"><b style="background:#ffb000"></b>lithium oxide <b style="background:#fff"></b>lithium hydroxide</p>
+    <button class="plain show-all" type="button" aria-pressed="false">Show every answer</button>
+  </div>
 </section>
 
-<section class="group halves" id="contact">
-  <h2>Contact</h2>
+<section class="spread sun amber">
   <div>
-    <p><a href="mailto:ishraque@arizona.edu">ishraque@arizona.edu</a></p>
-    <p>Open to roles in applied machine learning research, materials and battery AI, scientific software, and thermal-energy systems.</p>
+    <h2>Hours of simulation, answered in milliseconds.</h2>
+    <div class="say">
+      <p>How much heat does a solar receiver lose? I combined experiments on a real one with 3D simulation, then trained models on the simulations. They predict its heat loss with under 1% error.</p>
+      <p><a href="https://ishraque2008-random-forest-heat-transfer-main-7jxm2v.streamlit.app">Try the web tool</a> or <a href="research.html#solar">read more</a></p>
+    </div>
   </div>
+  <img src="images/solar-dish.webp" width="406" height="665" loading="lazy" alt="A tall solar concentrator dish on a golden steel frame, seen from the side under a clear blue sky.">
+</section>
+
+<section class="spread number-spread black">
+  <div class="number" aria-hidden="true">
+    <picture><source media="(max-width: 700px)" srcset="images/number-phone-first.png"><img src="images/number-first.png" width="2700" height="1062" loading="lazy" alt=""></picture>
+    <picture class="rest"><source media="(max-width: 700px)" srcset="images/number-phone.png"><img src="images/number.png" width="2700" height="1062" loading="lazy" alt=""></picture>
+  </div>
+  <div class="split-head">
+    <h2><span class="unseen">34,321 </span>ways to drill for heat.</h2>
+    <div class="say">
+      <p>A ground heat exchanger warms and cools a building through a field of boreholes. I generated and published an open library of g-functions, their thermal response, for 34,321 layouts. The number is drawn with one dot for each.</p>
+      <p>GLHEPro, the commercial design software I co-developed, went from 308 layouts to more than 34,000. Those 308 are the amber dots.</p>
+    </div>
+  </div>
+</section>
+
+<section class="spread print white">
+  <h2>In print</h2>
+  <ul>
+    <li><span>2026</span><h3>Solar Energy</h3><p>Heat losses in upward-facing helical cavity receivers</p></li>
+    <li><span>2026</span><h3>Computational Materials Science</h3><p><a href="https://doi.org/10.1016/j.commatsci.2025.114628">Evolution of grain boundaries in multi-principal alloys</a></p></li>
+    <li><span>2025</span><h3>Advanced Materials Interfaces</h3><p><a href="https://doi.org/10.1002/admi.202500558">Deep learning analysis of battery interphase microstructures</a></p></li>
+    <li><span>2024</span><h3>npj Computational Materials</h3><p><a href="https://doi.org/10.1038/s41524-024-01461-w">Predicting column heights and composition in high-entropy oxides</a></p></li>
+  </ul>
+  <p class="more"><a href="publications.html">All papers, reports and talks</a></p>
 </section>
 
 </main>
 
-<footer class="foot halves">
-  <p>Ishraque Zaman Borshon</p>
-  <p>Set in STIX Two Text and Libre Franklin.</p>
+<footer class="back amber" id="contact">
+  <h2>Hiring? I finish <br>in Spring 2027.</h2>
+  <a class="mail" href="mailto:ishraque@arizona.edu">ishraque@arizona.edu</a>
+  <p class="say">Open to roles in applied machine learning research, materials and battery AI, scientific software, and thermal-energy systems.</p>
+  <ul>
+    <li><a href="cv_ishraque_zaman_borshon.pdf">CV (PDF)</a></li>
+    <li><a href="https://www.linkedin.com/in/borshon/">LinkedIn</a></li>
+    <li><a href="https://github.com/ishraque2008/">GitHub</a></li>
+    <li><a href="https://scholar.google.com/citations?user=itxzK7sAAAAJ&amp;hl=en">Google Scholar</a></li>
+    <li><a href="https://orcid.org/0009-0005-6489-9347">ORCID</a></li>
+    <li><a href="https://www.researchgate.net/profile/Ishraque-Zaman-Borshon">ResearchGate</a></li>
+  </ul>
 </footer>
 </body>
 </html>
