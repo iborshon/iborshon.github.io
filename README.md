@@ -30,7 +30,7 @@ For a second photo, copy the `<figure>` block and use the same size.
 - **Wall of frames** (`frames.webp`, `answers.svg`): 60 simulated HRTEM frames and their label maps from the [project's sample data](https://github.com/vyurkivua/Deep-Learning-SEI-GBs), scaled down.
 - **Battery frame** (`frame.webp`, `frame-names.svg`): frame `Li2O-6-17_LiOH1-10_match9_0` from the same data. The names are set inside the labeled grains, along each grain's own lattice rows.
 - **34,321** (`number.png`, and `number-phone.png` for phones): exactly 34,321 dots, set as 286 x 120 and one more (156 x 220 and one more on phones). Large dots draw the number. 308 of them are amber.
-- **Solar concentrator** (`solar-dish.webp`): Fig. 1(b) of the *Solar Energy* paper.
+- **Solar concentrator** (`solar-dish.webp`): Fig. 1(b) of the *Solar Energy* paper. Photo by Dr. Shivam Kumar.
 
 ## Fonts
 
