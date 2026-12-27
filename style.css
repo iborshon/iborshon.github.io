@@ -186,6 +186,7 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
 .project figure { min-width: 0; }
 .project figcaption { margin-top: 0.9rem; font-size: 0.9375rem; line-height: 1.5; }
 .project .photo { width: 100%; max-width: 30rem; height: auto; }
+.project .photo + figcaption { max-width: 30rem; }
 .project .reader { aspect-ratio: 1; }
 .project .reader .reading { display: block; }
 
