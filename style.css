@@ -208,7 +208,7 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
   .cover h1 { order: 1; padding: 1.25rem var(--side) 0; max-width: none; position: relative; z-index: 3; }
   .cover .reader { order: 2; position: relative; top: auto; right: auto; bottom: auto; width: 112vw; margin: 0.5rem 0 0 -6vw; }
   .cover .who { display: contents; }
-  .cover .status { order: 1; margin: 0; padding: 0.9rem var(--side) 0; max-width: 36rem; font-size: 1.0625rem; line-height: 1.4; }
+  .cover .status { order: 1; margin: 0; padding: 0.9rem var(--side) 0; max-width: 36rem; font-size: 1rem; line-height: 1.45; }
   .cover .what { order: 4; padding: 1.5rem var(--side) 0; max-width: 36rem; }
   .cover .actions { order: 5; width: auto; max-width: none; padding: 0 var(--side) 2.5rem; }
   .credit { order: 3; position: static; max-width: 36rem; padding: 0.5rem var(--side) 0; }
