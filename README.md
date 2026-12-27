@@ -12,7 +12,8 @@ Plain HTML, one stylesheet and one small script. There is no build step. Edit a 
 | `cv.html` | Education, experience, awards, teaching |
 | `style.css` | All colors and sizes, listed at the top of the file |
 | `site.js` | The movable line, the wall of frames, and the number that fills with dots |
-| `cv_ishraque_zaman_borshon.pdf` | The CV that every link points to. Replace the file and keep the name |
+| `cv_ishraque_zaman_borshon.pdf` | The full CV. Replace the file and keep the name |
+| `resume_ishraque_zaman_borshon.pdf` | The one-page resume. Replace the file and keep the name |
 
 To preview on your computer, open `index.html` in a browser.
 
