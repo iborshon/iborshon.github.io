@@ -1,0 +1,194 @@
+/* Ishraque Zaman Borshon
+
+   One idea runs through the site: a line down the middle.
+   In a figure, the picture is left of the line and what can be read from it is on the right.
+   In text, labels and dates hang left of the line and the content sits on the right. */
+
+
+/* ---------- Typefaces ---------- */
+
+@font-face {
+  font-family: "STIX Two Text"; font-weight: 400 700; font-display: swap;
+  src: url(fonts/stix-two-text.woff2) format("woff2");
+}
+@font-face {
+  font-family: "STIX Two Text"; font-weight: 400 700; font-style: italic; font-display: swap;
+  src: url(fonts/stix-two-text-italic.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Libre Franklin"; font-weight: 100 900; font-display: swap;
+  src: url(fonts/libre-franklin.woff2) format("woff2");
+}
+
+/* Stand-ins scaled to the same width, so nothing moves when the real fonts arrive. */
+@font-face { font-family: "STIX stand-in"; src: local("Times New Roman"), local("Liberation Serif"); size-adjust: 104.8%; }
+@font-face { font-family: "Franklin stand-in"; src: local("Arial"), local("Liberation Sans"); size-adjust: 103.0%; }
+
+
+/* ---------- Colors, sizes, spacing ---------- */
+
+:root {
+  --ink: #14171a;
+  --gray: #575f66;
+  --rule: #d3d8db;
+  --line: #4b7f1e;                      /* the one accent: the green of a TEM viewing screen */
+
+  --serif: "STIX Two Text", "STIX stand-in", "Times New Roman", serif;
+  --sans: "Libre Franklin", "Franklin stand-in", Arial, sans-serif;
+
+  --small: 0.875rem;
+  --text: 1.125rem;
+  --item: 1.375rem;
+  --large: 1.75rem;
+  --title: clamp(2.5rem, 1.7rem + 3.4vw, 3.75rem);
+  --name: clamp(3.5rem, 1.75rem + 6vw, 6.25rem);
+
+  --inset: clamp(1rem, 2vw, 1.75rem);   /* space between the line and the text beside it */
+  --gap: clamp(4rem, 9vw, 8rem);        /* space between sections */
+}
+
+
+/* ---------- Base ---------- */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; max-width: 82rem; padding: 0 clamp(1.25rem, 4.5vw, 4rem);
+  background: #fff; color: var(--ink);
+  font: 400 var(--text)/1.55 var(--serif);
+}
+h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+p, dd { text-wrap: pretty; }
+.nb { white-space: nowrap; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--line); outline-offset: 4px; }
+
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 1; background: #fff; padding: 0.5rem 0.75rem; }
+
+
+/* ---------- The two halves ---------- */
+
+.halves { display: grid; grid-template-columns: 1fr 1fr; }
+.halves > :first-child { padding-right: calc(2 * var(--inset)); }
+.halves > :last-child { padding-left: var(--inset); }
+
+
+/* ---------- Top of every page ---------- */
+
+.top { padding: 1.75rem 0; font: 500 0.9375rem/1.4 var(--sans); }
+.top a { text-decoration: none; }
+.top a:hover { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; }
+.top ul { display: flex; gap: clamp(1.25rem, 3vw, 2.25rem); }
+.top [aria-current] { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
+
+.page-title { padding: clamp(2.5rem, 7vw, 6rem) 0 clamp(2.5rem, 6vw, 5rem); }
+.page-title h1 { font-size: var(--title); line-height: 1.05; letter-spacing: -0.015em; }
+.page-title p { max-width: 33em; }
+.page-title .note { margin-top: 1rem; }
+
+
+/* ---------- Homepage introduction ---------- */
+
+.intro { padding: clamp(2rem, 3.6vw, 3.25rem) 0 clamp(4rem, 6vw, 5.5rem); }
+.intro h1 { font-size: var(--name); line-height: 0.94; letter-spacing: -0.025em; margin-left: -0.03em; }
+.intro .lead { margin-top: 2.5rem; max-width: 21em; font-size: var(--large); line-height: 1.32; letter-spacing: -0.005em; }
+.intro .role { margin-top: 1.5rem; max-width: 30em; color: var(--gray); }
+.portrait { width: min(100%, 24rem); height: auto; }
+.portrait, .photo { filter: grayscale(1); }      /* delete this line to show both photographs in color */
+
+.links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; margin-top: 2rem; font: 500 0.9375rem/1.5 var(--sans); }
+
+
+/* ---------- Figures ---------- */
+
+/* .pair: picture | reading, with the line between them */
+.pair { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.pair img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; }
+.pair img:nth-child(1) { object-position: right; }
+.pair img:nth-child(2) { object-position: left; }
+.pair::after { content: ""; position: absolute; left: 50%; top: -1.5rem; bottom: 0; width: 2px; margin-left: -1px; background: var(--line); }
+
+figcaption, .note { font: 400 var(--small)/1.5 var(--sans); color: var(--gray); }
+figcaption { padding-top: 0.875rem; }
+figcaption.two { display: grid; grid-template-columns: 1fr 1fr; }
+figcaption.two > :first-child { padding-right: calc(2 * var(--inset)); max-width: none; }
+figcaption.two > :last-child { padding-left: var(--inset); max-width: 30em; }
+
+
+/* ---------- Work (homepage and research page) ---------- */
+
+.section-title { padding-bottom: 2.75rem; font: 600 0.9375rem/1.4 var(--sans); }
+.work { margin-bottom: var(--gap); }
+.work .text { padding-top: 2.5rem; }
+.work h2, .work h3 { max-width: 14em; font-size: var(--large); line-height: 1.2; letter-spacing: -0.01em; }
+.work p, .work dd { max-width: 32em; }
+.work h3 + p { margin-top: 0.75rem; }
+.work .venue { margin-top: 0.75rem; font: 400 0.9375rem/1.6 var(--sans); color: var(--gray); }
+.work .low { align-self: end; }
+.photo { width: min(100%, 27rem); height: auto; }
+
+.steps > div + div { margin-top: 1.5rem; }
+.steps dt, .when { font: 600 0.9375rem/1.8 var(--sans); }
+.when { font-weight: 400; color: var(--gray); }
+.venue + .steps { margin-top: 2.25rem; }
+
+
+/* ---------- Lists: publications and CV ---------- */
+
+.group { border-top: 1px solid var(--rule); padding: 2rem 0 clamp(3rem, 6vw, 5rem); }
+.group h2 { font-size: var(--large); line-height: 1.2; letter-spacing: -0.01em; }
+.group li + li { margin-top: 2.25rem; }
+.group h3 { font-size: var(--item); line-height: 1.3; }
+.group h3 + p, .group p + p { margin-top: 0.45rem; }
+.group .meta { font: 400 0.9375rem/1.55 var(--sans); color: var(--gray); }
+.group .meta b { font-weight: 600; color: var(--ink); }
+.group .award-photo { margin-top: 2rem; max-width: 34rem; }
+.group .award-photo img { width: 100%; height: auto; }
+
+
+/* ---------- Foot of every page ---------- */
+
+.foot { border-top: 1px solid var(--rule); padding: 1.75rem 0 3rem; font: 400 var(--small)/1.6 var(--sans); color: var(--gray); }
+
+
+/* ---------- Wide windows: labels and dates hang left of the line ---------- */
+
+@media (min-width: 1100px) {
+  .steps > div, .group li { position: relative; }
+  .steps dt, .when { position: absolute; right: calc(100% + 2 * var(--inset)); white-space: nowrap; }
+  .work .photo { width: min(100% - 6rem, 27rem); }
+  .group .award-photo { max-width: calc(100% - 9rem); }     /* leaves room for the dates */
+}
+
+
+/* ---------- Phones and narrow windows ---------- */
+
+@media (max-width: 760px) {
+  .halves { grid-template-columns: 1fr; }
+  .halves > * { padding-left: 0 !important; padding-right: 0 !important; }
+  .halves > * + * { margin-top: 1.5rem; }
+  .top > * + * { margin-top: 0.75rem; }
+
+  .intro .lead { margin-top: 1.75rem; font-size: 1.5rem; }
+  .intro > * + * { margin-top: 2.75rem; }
+  .portrait { width: 15rem; }
+  .photo { width: 18rem; }
+
+  /* a figure keeps its line: a tall crop on either side of it */
+  .pair img { aspect-ratio: 5 / 12; }
+  .work .text { padding-top: 2rem; }
+
+  /* when both sides show the same view, stack them whole and turn the line on its side */
+  .pair.same { grid-template-columns: 1fr; }
+  .pair.same img { aspect-ratio: 1; }
+  .pair.same::after { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 2px; margin: -1px 0 0; }
+  figcaption.two > :first-child { padding-right: 0.75rem; }
+  .same + figcaption.two { grid-template-columns: 1fr; gap: 0.5rem; }
+  .same + figcaption.two > * { padding: 0; }
+}

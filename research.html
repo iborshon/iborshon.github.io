@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Ishraque Zaman Borshon</title>
+<meta name="description" content="Three projects: counting atoms in high-entropy oxides, naming the grains in a battery interphase, and predicting heat loss from a solar cavity receiver.">
+<link rel="canonical" href="https://iborshon.github.io/research.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research | Ishraque Zaman Borshon">
+<meta property="og:description" content="Deep learning for atomic-scale electron microscopy of batteries and high-entropy materials.">
+<meta property="og:url" content="https://iborshon.github.io/research.html">
+<meta property="og:image" content="https://iborshon.github.io/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top halves">
+  <p><a href="./">Ishraque Zaman Borshon</a></p>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="research.html" aria-current="page">Research</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="cv.html">CV</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<div class="page-title halves">
+  <h1>Research</h1>
+  <div>
+    <p>I train models on physics-based simulated images, apply them to experimental microscopy data, and use active learning and Bayesian uncertainty quantification to test how far they can be trusted. My dissertation is titled <i>Physics-Informed Deep Learning for Atomic-Scale Electron Microscopy of Batteries and High-Entropy Materials</i>.</p>
+    <p class="note">In the microscopy figures, one side of the green line is the picture. The other side is what can be read from it.</p>
+  </div>
+</div>
+
+<article class="work" id="oxides">
+  <figure>
+    <div class="pair">
+      <img src="images/heo-image.webp" width="1200" height="1200" alt="Simulated electron microscope image of an oxide nanoparticle: rows of bright atomic columns on black. Scale bar 0.5 nanometers.">
+      <img src="images/heo-reading.svg" width="600" height="600" alt="The other half of the same nanoparticle, with every atomic column replaced by the number of metal atoms in it, from 20 near the center down to 3 at the edge.">
+    </div>
+    <figcaption class="two">
+      <p>A spinel oxide nanoparticle. This HAADF-STEM image was simulated for this page and is not a figure from the paper.</p>
+      <p>The number of metal atoms in each column.</p>
+    </figcaption>
+  </figure>
+  <div class="text halves">
+    <div>
+      <h2>Counting atoms in <span class="nb">high-entropy</span> oxides</h2>
+      <p class="venue"><a href="https://doi.org/10.1038/s41524-024-01461-w"><i>npj Computational Materials</i>, 2024</a></p>
+    </div>
+    <dl class="steps">
+      <div>
+        <dt>Problem</dt>
+        <dd>A microscope image flattens a crystal. It does not say how many atoms are stacked in each column, or which elements they are.</dd>
+      </div>
+      <div>
+        <dt>What I did</dt>
+        <dd>I trained deep learning models on 10,000 multislice-simulated STEM images, and linked image features to structure through <span class="nb">DFT-informed</span> workflows.</dd>
+      </div>
+      <div>
+        <dt>Result</dt>
+        <dd>The models predict atomic column heights and elemental composition in experimental TEM images of high-entropy oxides.</dd>
+      </div>
+    </dl>
+  </div>
+</article>
+
+<article class="work" id="batteries">
+  <figure>
+    <div class="pair same">
+      <img src="images/sei-image.webp" width="1200" height="1200" loading="lazy" alt="Simulated microscope image of two small crystals, barely visible under heavy noise. Scale bar 1 nanometer.">
+      <img src="images/sei-reading.svg" width="240" height="240" loading="lazy" alt="The same frame with each crystal filled by its name, lithium oxide above and lithium hydroxide below, and the words grain boundary between them.">
+    </div>
+    <figcaption class="two">
+      <p>One simulated HRTEM frame from the project&rsquo;s <a href="https://github.com/vyurkivua/Deep-Learning-SEI-GBs">public sample data</a>.</p>
+      <p>Its label: a grain of lithium oxide, a grain of lithium hydroxide, and the boundary between them.</p>
+    </figcaption>
+  </figure>
+  <div class="text halves">
+    <div>
+      <h2>Naming the grains in a battery interphase</h2>
+      <p class="venue"><a href="https://doi.org/10.1002/admi.202500558"><i>Advanced Materials Interfaces</i>, 2025</a><br><a href="https://github.com/ishraque2008/Deep-Learning-SEI">Code</a></p>
+    </div>
+    <dl class="steps">
+      <div>
+        <dt>Problem</dt>
+        <dd>Experimental images of the solid-electrolyte interphase are noisy and low in contrast, and too few of them are labeled to train a model in the usual way.</dd>
+      </div>
+      <div>
+        <dt>What I did</dt>
+        <dd>I trained Vision Transformer, <span class="nb">U-Net</span>, and Mask <span class="nb">R-CNN</span> models on about 4,200 simulated images, where simulation supplies the correct label for every frame.</dd>
+      </div>
+      <div>
+        <dt>Result</dt>
+        <dd>The models quantify defects, interfaces, and heterogeneity in the interphase of lithium-ion batteries, which supports the analysis of degradation.</dd>
+      </div>
+    </dl>
+  </div>
+</article>
+
+<article class="work halves" id="solar">
+  <figure>
+    <img class="photo" src="images/solar-dish.webp" width="406" height="665" loading="lazy" alt="A tall solar concentrator dish on a steel frame, seen from the side under a clear sky.">
+    <figcaption>The Scheffler concentrator used in the experiments.</figcaption>
+  </figure>
+  <div>
+    <h2>Predicting heat loss from a solar receiver</h2>
+    <p class="venue">Experiments and simulation: <i>Solar Energy</i>, 2026<br>Trained models: <a href="https://ishraque2008-random-forest-heat-transfer-main-7jxm2v.streamlit.app">web tool</a></p>
+    <dl class="steps">
+      <div>
+        <dt>Problem</dt>
+        <dd>An upward-facing cavity receiver loses heat by convection and radiation, and a 3D simulation of that loss takes hours.</dd>
+      </div>
+      <div>
+        <dt>What I did</dt>
+        <dd>I combined physical experiments with 3D CFD simulations in ANSYS Fluent, and derived Nusselt number correlations validated against experiment and benchmarked against published literature.</dd>
+      </div>
+      <div>
+        <dt>Result</dt>
+        <dd>The experiments and simulations are published in <i>Solar Energy</i>. Random Forest models trained on the CFD data predict heat loss with under 1% error, in milliseconds, and run as a web tool.</dd>
+      </div>
+    </dl>
+  </div>
+</article>
+
+<section class="group halves">
+  <h2>Other work</h2>
+  <ul>
+    <li>
+      <p class="when">Paper</p>
+      <h3>Grain boundaries in <span class="nb">multi-principal-element</span> alloys</h3>
+      <p>I combined microscopy data with DFT to study how grain boundaries evolve, and what that means for phase stability and structural complexity.</p>
+      <p class="meta"><a href="https://doi.org/10.1016/j.commatsci.2025.114628"><i>Computational Materials Science</i>, 2026</a></p>
+    </li>
+    <li>
+      <p class="when">Software</p>
+      <h3>EXAFS Explorer</h3>
+      <p>A browser-based pipeline for EXAFS data reduction with interactive visualization, validated against Larch.</p>
+      <p class="meta"><a href="https://github.com/ishraque2008/drxas-exafs-explorer">Code</a></p>
+    </li>
+    <li>
+      <p class="when">Software</p>
+      <h3>GLHEPro 5.04 and 5.1</h3>
+      <p>Commercial design software for ground loop heat exchangers. As <span class="nb">co-developer</span>, I extended it from 308 to more than 34,000 borefield configurations.</p>
+    </li>
+    <li>
+      <p class="when">Software</p>
+      <h3>GHEDesigner</h3>
+      <p>An open-source borehole field design tool distributed by NREL. I contributed validation work.</p>
+      <p class="meta"><a href="https://github.com/BETSRG/GHEDesigner">Code</a></p>
+    </li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot halves">
+  <p>Ishraque Zaman Borshon</p>
+  <p><a href="mailto:ishraque@arizona.edu">ishraque@arizona.edu</a></p>
+</footer>
+</body>
+</html>
