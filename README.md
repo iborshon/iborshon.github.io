@@ -8,7 +8,7 @@ Plain HTML, one stylesheet and one small script. There is no build step. Edit a 
 | --- | --- |
 | `index.html` | Homepage |
 | `research.html` | Projects |
-| `publications.html` | Papers and talks |
+| `publications.html` | Papers and presentations |
 | `cv.html` | Education, experience, awards, teaching |
 | `style.css` | All colors and sizes, listed at the top of the file |
 | `site.js` | The movable line, the wall of frames, and the number that fills with dots |
