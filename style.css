@@ -79,6 +79,7 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
 .cover h1 { max-width: 5.2em; font-size: var(--huge); font-size: clamp(4rem, min(9.6vw, 16.5svh), 9.5rem); line-height: 0.9; }   /* smaller on short screens, so the buttons stay in view */
 .cover .name { font-size: clamp(1.75rem, 2.5vw, 2.5rem); }
 .cover .who { max-width: clamp(17rem, 28vw, 25rem); font-size: 1.125rem; line-height: 1.5; }
+.cover .status { margin-top: 0.5rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; font-weight: 550; }
 
 /* .reader: a picture, what can be read from it, and a line you can drag between them */
@@ -94,7 +95,7 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
 .cover .reader { position: absolute; z-index: 1; top: 5rem; bottom: 0; right: 1.5vw; aspect-ratio: 62 / 57; }
 .credit { position: absolute; z-index: 3; right: 1rem; bottom: 1.1rem; max-width: 10.75rem; font-size: 0.875rem; line-height: 1.4; pointer-events: none; }
 
-@media (max-height: 680px) { .credit { max-width: 9.5rem; font-size: 0.8125rem; } }
+@media (max-height: 680px) { .credit { max-width: 9.5rem; font-size: 0.8125rem; } .cover .who { max-width: 26rem; } }
 
 /* ---------- If you have one minute ---------- */
 
@@ -102,7 +103,7 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
 .minute .portrait { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .minute > div { padding: clamp(3rem, 6vw, 6rem) var(--side) clamp(3rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5rem); }
 .minute h2 { font-size: clamp(2.75rem, 5.2vw, 5rem); line-height: 1; margin-bottom: 2.25rem; }
-.facts > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 0.95rem 0; border-top: 1px solid var(--ink); }
+.facts > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--ink); }
 .facts dt { font-size: 1rem; line-height: 1.85rem; color: var(--gray); }
 .facts dd { font: 400 1.5rem/1.22 var(--display); }
 
@@ -205,7 +206,10 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
   .cover-text { display: contents; }
   .cover h1 { order: 1; padding: 1.25rem var(--side) 0; max-width: none; position: relative; z-index: 3; }
   .cover .reader { order: 2; position: relative; top: auto; right: auto; bottom: auto; width: 112vw; margin: 0.5rem 0 0 -6vw; }
-  .cover .who { order: 4; padding: 1.5rem var(--side) 2.5rem; max-width: 36rem; }
+  .cover .who { display: contents; }
+  .cover .status { order: 1; margin: 0; padding: 0.9rem var(--side) 0; max-width: 36rem; font-size: 1.0625rem; line-height: 1.4; }
+  .cover .what { order: 4; padding: 1.5rem var(--side) 0; max-width: 36rem; }
+  .cover .actions { order: 5; width: auto; max-width: none; padding: 0 var(--side) 2.5rem; }
   .credit { order: 3; position: static; max-width: 36rem; padding: 0.5rem var(--side) 0; }
 
   .minute { grid-template-columns: 1fr; }
