@@ -120,6 +120,7 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
 .wall i, .wall i::after { background: calc(var(--c) * 100% / 11) calc(var(--r) * 100% / 4) / 1200% 500%; }
 .wall i { position: relative; aspect-ratio: 1; font-style: normal; }
 .wall i::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s; }
+.wall noscript { grid-column: 1 / -1; }
 .wall.near i { background-image: url(images/frames.webp); }          /* loaded only when the wall is close */
 .wall.near i::after { background-image: url(images/answers.svg); }
 .wall i.on::after { opacity: 1; transition-duration: 0.08s; }
