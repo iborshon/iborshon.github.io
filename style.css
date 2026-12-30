@@ -312,7 +312,7 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
   .work ul { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 @media (max-width: 560px) {
-  .number { width: 48vw; }
+  .number { width: 100%; margin-left: 0; }
   .cover .actions { gap: 0.75rem; }
   .cover .actions .button { flex: 1 0 auto; padding-left: 0.6rem; padding-right: 0.6rem; text-align: center; }
   .wall { grid-template-columns: repeat(5, 1fr); }
