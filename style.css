@@ -84,6 +84,7 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
 .cover .status { margin-top: 0.5rem; }
 .cover .status b { display: block; font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; font-weight: 550; }
+.profiles { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1.1rem; font-size: 0.9375rem; }
 
 /* .reader: a picture, what can be read from it, and a line you can drag between them */
 .reader { --x: 50%; position: relative; cursor: ew-resize; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
@@ -137,10 +138,6 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
 .plain { font: 550 1rem/1 var(--sans); color: #fff; background: none; border: 2px solid #fff; padding: 0.8rem 1rem; cursor: pointer; }
 .plain:hover, .plain[aria-pressed="true"] { background: #fff; color: #000; }
 
-.sun { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem 4rem; align-items: end; }
-.sun figure { width: 100%; max-width: 30rem; justify-self: end; }
-.sun img { width: 100%; height: auto; }
-.sun figcaption { margin-top: 0.6rem; font-size: 0.9375rem; }
 
 .number-spread { padding: clamp(3rem, 5vw, 4.5rem) 0; }
 .number-spread .split-head { align-items: start; padding-top: clamp(1.5rem, 3vw, 2.75rem); padding-bottom: 0; }
@@ -199,15 +196,91 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
 .entries p + p, .entries h3 + p { margin-top: 0.4rem; }
 .entries .meta { font-size: 0.90625rem; color: var(--gray); }
 .entries .meta b { color: var(--ink); }
-.award-photo { margin-top: 1.75rem; max-width: 26rem; }
-.award-photo img { width: 100%; height: auto; }
-.award-photo figcaption { margin-top: 0.6rem; font-size: 0.9375rem; color: var(--gray); }
+.entry-photo { margin-top: 1.75rem; max-width: 26rem; }
+.entry-photo img { width: 100%; height: auto; }
+.entry-photo figcaption { margin-top: 0.6rem; font-size: 0.9375rem; color: var(--gray); }
 .nb { white-space: nowrap; }
+
+/* Publications: a picture beside each paper */
+.papers li { grid-template-columns: 15rem minmax(0, 1fr); gap: 0.25rem 2rem; }
+.papers .thumb { width: 100%; height: auto; margin-top: 0.75rem; }
+.picture-note { grid-column: 2; font-size: 0.875rem; line-height: 1.5; color: var(--gray); }
+
+/* Publications: the talks. One large photo, then a city for each talk without one */
+.stage { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); margin-top: clamp(4rem, 8vw, 7rem); }
+.stage img { width: 100%; height: auto; }
+.stage > div { padding: clamp(2rem, 3.5vw, 3.25rem) var(--side) clamp(2rem, 3.5vw, 3.25rem) clamp(1.5rem, 3vw, 3rem); }
+.stage h2, .pair h2 { font-size: var(--big); line-height: 1; }
+.stage .when { margin-top: clamp(1.75rem, 4vw, 3.5rem); }
+.city { margin: 0.1rem 0 0.9rem; font: 400 clamp(2.75rem, 5vw, 4.5rem)/1 var(--display); letter-spacing: -0.015em; color: var(--amber); }
+.stage h3, .cities h3, .pair h3 { font-size: 1.3125rem; line-height: 1.22; }
+.stage .when, .cities .when, .pair .when { font-size: 0.9375rem; line-height: 1.4; }
+.stage .meta, .cities .meta, .pair .meta { margin-top: 0.6rem; font-size: 0.90625rem; }
+.stage .when, .stage .meta, .cities .when, .cities .meta { color: var(--pale); }
+.stage .meta b { color: var(--amber); }
+.cities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3rem; padding: clamp(2.5rem, 4.5vw, 4rem) var(--side) clamp(3rem, 6vw, 5rem); }
+.cities > div { padding-top: 1rem; border-top: 1px solid #fff; }
+.pair { padding: clamp(3rem, 6vw, 5.5rem) var(--side) clamp(4rem, 8vw, 7rem); }
+.pair h2 { margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+.pair img { width: 100%; height: auto; }
+.pair .when { margin-top: 1rem; color: var(--gray); }
+.pair .meta { color: var(--gray); }
+
+/* CV: the award photo beside the list, then four numbers */
+.numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; padding: clamp(2.5rem, 5vw, 4.5rem) var(--side); }
+.numbers p { max-width: 15rem; line-height: 1.4; }
+.award h2 { font-size: clamp(1.5rem, 2vw, 1.75rem); line-height: 1.1; }
+.numbers b { display: block; margin-bottom: 0.5rem; font: 400 clamp(3rem, 6vw, 5.5rem)/0.95 var(--display); letter-spacing: -0.02em; }
+
+.latest { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; padding: 1.75rem var(--side) 0; font-size: 0.9375rem; line-height: 1.4; }
+.latest b { display: block; font: 400 1.25rem/1.2 var(--display); color: var(--amber); }
+.award { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); }
+.award > div { padding: clamp(2.5rem, 4vw, 3.5rem) 0 clamp(2.5rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 3rem); }
+.award > div:last-child { padding-right: var(--side); }
+.award h2 { margin-bottom: 1.25rem; }
+.award .entries:not(.brief) li { grid-template-columns: 1fr; padding: 0.9rem 0 1.1rem; }
+.earlier > h3 { margin-bottom: 1.25rem; font-size: clamp(1.5rem, 2vw, 1.75rem); line-height: 1.1; }
+.last { padding-bottom: clamp(3rem, 6vw, 5.5rem); }
+.brief li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 0.75rem; }
+.brief li { padding: 0.55rem 0 0.65rem; }
+.brief h4 { margin: 0; font: 550 0.9375rem/1.45 var(--sans); }
+.brief h4 + p, .brief p + p { margin-top: 0; }
+.jump { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; padding: 1.75rem var(--side) 0; font-size: 0.9375rem; color: var(--pale); }
+
+/* Home: the work in four pictures, under the cover */
+.work { padding: clamp(3rem, 5vw, 4.5rem) var(--side) clamp(2.5rem, 4vw, 3.5rem); }
+.work h2 { font-size: var(--big); line-height: 1; }
+.work ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem clamp(1.25rem, 2vw, 2rem); margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+.work li { position: relative; }
+.work img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.work h3 { margin-top: 1.1rem; font-size: 1.4375rem; line-height: 1.1; }
+.work h3 a { text-decoration: none; }
+.work h3 a::after { content: ""; position: absolute; inset: 0; }          /* the whole tile opens the project */
+.work li:hover h3 a { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; }
+.work h3 + p { margin-top: 0.6rem; font-size: 0.9375rem; line-height: 1.5; }
+.work .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin-top: 0.6rem; font-size: 0.9375rem; font-weight: 600; }
+.work .links a { position: relative; z-index: 1; }
+.note-line { margin-top: 2rem; font-size: 0.875rem; color: var(--gray); }
+
+/* Home: papers and awards under the work */
+.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; padding: clamp(1.75rem, 3vw, 2.5rem) var(--side); }
+.proof p { font-size: 0.9375rem; line-height: 1.45; }
+.proof a { display: block; width: fit-content; margin-bottom: 0.35rem; font: 400 clamp(1.375rem, 1.9vw, 1.75rem)/1.05 var(--display); letter-spacing: -0.015em; }
+.proof a:hover { text-decoration-color: #000; }
+.intro { max-width: 36rem; margin-bottom: 1.75rem; }
 
 
 /* ---------- Phones and narrow windows ---------- */
 
+@media (max-width: 1100px) {
+  .work ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work li { display: grid; grid-template-columns: 2fr 3fr; gap: 1.1rem; align-items: start; }
+  .work h3 { margin-top: 0; font-size: 1.3125rem; }
+  .award .brief li { grid-template-columns: 1fr; }
+}
 @media (max-width: 860px) {
+  .cover .profiles { order: 6; margin: 0; padding: 1.25rem var(--side) 2.5rem; }
   .cover { min-height: 0; }
   .cover-text { display: contents; }
   .cover h1 { order: 1; padding: 1.25rem var(--side) 0; max-width: none; position: relative; z-index: 3; }
@@ -215,16 +288,28 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
   .cover .who { display: contents; }
   .cover .status { order: 1; margin: 0; padding: 0.9rem var(--side) 0; max-width: 36rem; font-size: 1rem; line-height: 1.45; }
   .cover .what { order: 4; padding: 1.5rem var(--side) 0; max-width: 36rem; }
-  .cover .actions { order: 5; width: auto; max-width: none; padding: 0 var(--side) 2.5rem; }
+  .cover .actions { order: 5; width: auto; max-width: none; padding: 0 var(--side); }
   .credit { order: 3; position: static; max-width: 36rem; padding: 0.5rem var(--side) 0; }
 
   .minute { grid-template-columns: 1fr; }
   .minute .portrait { aspect-ratio: 1; max-height: 34rem; object-position: 50% 12%; }
   .minute > div { padding: 2.5rem var(--side) 3.5rem; }
-  .split-head, .sun, .project, .group { grid-template-columns: 1fr; }
+  .award { grid-template-columns: 1fr; }
+  .award > div { padding: 2.25rem var(--side) 0; }
+  .award > div + div { padding: 2.25rem var(--side) 2rem; }
+  .award .brief li { grid-template-columns: 6.5rem minmax(0, 1fr); }
+  .award .portrait { height: auto; aspect-ratio: 23 / 20; max-height: none; object-position: 50% 51%; }
+  .stage, .cities { grid-template-columns: 1fr; }
+  .stage > div { padding: 2rem var(--side) 0.5rem; }
+  .stage .when { margin-top: 1.25rem; }
+  .numbers, .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .picture-note { grid-column: 1; }
+  .split-head, .project, .group { grid-template-columns: 1fr; }
   .group { gap: 1.25rem; }
   .wall { grid-template-columns: repeat(10, 1fr); }
-  .sun figure { justify-self: start; }
+}
+@media (max-width: 640px) {
+  .work ul { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 @media (max-width: 560px) {
   .number { width: 48vw; }
@@ -238,4 +323,7 @@ a:hover { text-decoration-thickness: 3px; text-decoration-color: var(--amber); }
   .facts > div { grid-template-columns: 1fr; gap: 0; }
   .print li, .entries li, .steps > div { grid-template-columns: 1fr; gap: 0.15rem; }
   .entries .when { padding-top: 0; }
+  .award .brief li { grid-template-columns: 6rem minmax(0, 1fr); gap: 0 0.75rem; }
+  .papers .thumb { margin: 0.5rem 0 0.75rem; }
+  .two { grid-template-columns: 1fr; }
 }

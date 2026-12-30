@@ -1,6 +1,6 @@
 Award photos go in this folder.
 
-File name:  ame-homecoming-2026.jpg
-Size:       1200 x 800 pixels, landscape, under 300 KB
+File name:  ame-award-2026.jpg
+Size:       1000 x 1194 pixels, upright, under 300 KB
 
-Then open cv.html, find "To show the award photo", and follow the note.
+It is shown on cv.html, beside the list of awards. To change it, save a new photo under the same name.

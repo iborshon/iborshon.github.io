@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ishraque Zaman Borshon | Deep learning for electron microscopy</title>
-<meta name="description" content="I teach neural networks to count atoms. PhD, University of Arizona, Spring 2027. Looking for a Research Scientist role in physics-informed machine learning.">
+<meta name="description" content="Ishraque Zaman Borshon, PhD candidate at the University of Arizona, builds deep learning for electron microscopy of batteries and high-entropy materials.">
 <link rel="canonical" href="https://iborshon.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Ishraque Zaman Borshon">
 <meta property="og:title" content="Ishraque Zaman Borshon">
 <meta property="og:description" content="I teach neural networks to count atoms. PhD, University of Arizona, Spring 2027. Looking for a Research Scientist role. Open to relocating.">
 <meta property="og:url" content="https://iborshon.github.io/">
 <meta property="og:image" content="https://iborshon.github.io/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="I teach neural networks to count atoms. An amber crystal on black, half of its atoms replaced by numbers.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
@@ -25,9 +28,43 @@
   if (moved[location.hash]) location.replace(moved[location.hash]);
 </script>
 <script src="site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "WebSite", "@id": "https://iborshon.github.io/#website", "name": "Ishraque Zaman Borshon", "url": "https://iborshon.github.io/"},
+    {
+      "@type": "ProfilePage",
+      "url": "https://iborshon.github.io/",
+      "name": "Ishraque Zaman Borshon | Deep learning for electron microscopy",
+      "isPartOf": {"@id": "https://iborshon.github.io/#website"},
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://iborshon.github.io/#person",
+        "name": "Ishraque Zaman Borshon",
+        "givenName": "Ishraque Zaman",
+        "familyName": "Borshon",
+        "url": "https://iborshon.github.io/",
+        "image": "https://iborshon.github.io/images/portrait-1300.webp",
+        "jobTitle": "PhD candidate in Aerospace and Mechanical Engineering",
+        "description": "Builds physics-informed deep learning for electron microscopy of batteries and high-entropy materials.",
+        "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Arizona", "url": "https://www.arizona.edu/"},
+        "knowsAbout": ["Physics-informed deep learning", "Computer vision", "Electron microscopy", "Lithium-ion batteries", "High-entropy oxides", "Uncertainty quantification"],
+        "sameAs": [
+          "https://www.linkedin.com/in/borshon/",
+          "https://github.com/ishraque2008/",
+          "https://scholar.google.com/citations?user=itxzK7sAAAAJ&hl=en",
+          "https://orcid.org/0009-0005-6489-9347",
+          "https://www.researchgate.net/profile/Ishraque-Zaman-Borshon"
+        ]
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<a class="skip" href="#minute">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="cover black">
   <nav class="nav" aria-label="Main">
@@ -46,6 +83,7 @@
       <p class="what">I train them on simulated electron microscope images, then use them to measure real ones.</p>
       <p class="status">PhD candidate, University of Arizona, Tucson. Finishing Spring 2027, open to relocating. <b>Looking for a Research Scientist role.</b></p>
       <p class="actions"><a class="button" href="cv_ishraque_zaman_borshon.pdf">Download my CV</a> <a class="button second" href="resume_ishraque_zaman_borshon.pdf">One-page resume</a></p>
+      <p class="profiles"><a href="https://scholar.google.com/citations?user=itxzK7sAAAAJ&amp;hl=en">Google Scholar</a> <a href="https://github.com/ishraque2008/">GitHub</a> <a href="https://www.linkedin.com/in/borshon/">LinkedIn</a></p>
     </div>
   </div>
 
@@ -58,22 +96,40 @@
   <p class="credit">Move the line to count the metal atoms in each column. Simulated image.</p>
 </header>
 
-<main>
+<main id="main">
+
+<section class="work white" aria-labelledby="work">
+  <h2 id="work">Selected work</h2>
+  <ul>
+    <li><img src="images/work/oxides.webp" width="720" height="960" loading="lazy" alt="Left: amber columns of atoms. Right: the same columns as numbers."><div><h3><a href="research.html#oxides">Counting atoms in high-entropy oxides</a></h3><p>Models trained on 10,000 simulated images predict, in real images, how many atoms are in each column and the mix of elements.</p><p class="links"><a href="research.html#oxides" aria-label="Details: Counting atoms in high-entropy oxides">Details</a> <a href="https://doi.org/10.1038/s41524-024-01461-w">Paper</a></p></div></li>
+    <li><img src="images/work/battery.webp" width="720" height="960" loading="lazy" alt="Left: a noisy microscope frame. Right: the two crystals hidden in it, spelled out as Li2O and LiOH."><div><h3><a href="research.html#batteries">Finding crystals inside a battery</a></h3><p>A transformer model trained on simulated images finds crystals hidden in noise, with an average area match of 89% to 92% on unseen simulated images.</p><p class="links"><a href="research.html#batteries" aria-label="Details: Finding crystals inside a battery">Details</a> <a href="https://doi.org/10.1002/admi.202500558">Paper</a> <a href="https://github.com/ishraque2008/Deep-Learning-SEI">Code</a></p></div></li>
+    <li><img src="images/work/solar.webp" width="406" height="541" loading="lazy" alt="A tall solar concentrator dish on a golden steel frame under a blue sky."><div><h3><a href="research.html#solar">Predicting heat loss from a solar receiver</a></h3><p>I combined experiments with 3D simulation, then trained models that answer in milliseconds instead of hours, with under 1% error.</p><p class="links"><a href="research.html#solar" aria-label="Details: Predicting heat loss from a solar receiver">Details</a> <a href="https://doi.org/10.1016/j.solener.2026.115201">Experiment paper</a> <a href="https://ishraque2008-random-forest-heat-transfer-main-7jxm2v.streamlit.app">Web tool</a></p></div></li>
+    <li><img src="images/work/layouts.webp" width="720" height="960" loading="lazy" alt="Borehole layouts seen from above, drawn as dots: rectangles, L shapes, U shapes, and more."><div><h3><a href="research.html#software">Designing boreholes that heat and cool buildings</a></h3><p>I contributed to our research group&rsquo;s open library of 34,321 layouts, and <span class="nb">co-developed</span> the design software GLHEPro.</p><p class="links"><a href="research.html#software" aria-label="Details: Designing boreholes that heat and cool buildings">Details</a></p></div></li>
+  </ul>
+  <p class="note-line">The two microscope pictures are simulated, and the borehole layouts are examples. Photo of the solar dish: Dr. Shivam Kumar, from our <i>Solar Energy</i> paper.</p>
+</section>
+
+<section class="proof amber" aria-label="Papers and awards">
+  <p><a href="publications.html">Four first-author papers</a> in materials and energy journals, 2024 to 2026</p>
+  <p><a href="cv.html#awards">Best Poster Award</a> AME Fall Homecoming 2026, University of Arizona</p>
+  <p><a href="cv.html#awards">Best Poster Nominee</a> MRS Fall Meeting 2025, Boston</p>
+  <p><a href="cv.html#awards">Ostrander Scholarship</a> Selected to receive it in Spring 2027</p>
+</section>
 
 <section class="minute white" id="minute">
   <img class="portrait" src="images/portrait-1300.webp" srcset="images/portrait-700.webp 700w, images/portrait-1300.webp 1300w" sizes="(max-width: 860px) 100vw, 42vw" width="1300" height="1664" loading="lazy" alt="Ishraque Zaman Borshon">
   <div>
     <h2>If you have one minute</h2>
+    <p class="intro">I&rsquo;m Ishraque Zaman Borshon. I build physics-informed deep learning for electron microscopy of batteries and high-entropy materials.</p>
     <dl class="facts">
       <div><dt>Finishing</dt><dd>PhD in Aerospace and Mechanical Engineering, University of Arizona in Tucson, Spring 2027</dd></div>
       <div><dt>Looking for</dt><dd>Research Scientist roles in applied machine learning and in AI for materials and batteries. Open to relocating</dd></div>
       <div><dt>Good at</dt><dd>Physics-informed deep learning and computer vision when labeled images are scarce, and uncertainty quantification to show how far to trust the answer</dd></div>
       <div><dt>Works in</dt><dd>Python, PyTorch, TensorFlow, OpenCV, scikit-learn, Docker, Git, GPU and HPC clusters. <a href="https://github.com/ishraque2008/">See my code</a></dd></div>
-      <div><dt>Has built</dt><dd>Commercial engineering software (as <span class="nb">co-developer</span>), an open library of 34,321 <span class="nb">g-functions</span>, and a heat loss predictor that runs on the web</dd></div>
+      <div><dt>Has built</dt><dd>Commercial engineering software (as <span class="nb">co-developer</span>) and a heat loss predictor that runs on the web</dd></div>
+      <div><dt>Has contributed to</dt><dd>Our research group&rsquo;s open library of 34,321 <span class="nb">g-functions</span>, at Oklahoma State</dd></div>
       <div><dt>Has led</dt><dd>A team of 12 engineers and technicians, in a job designing and installing solar systems</dd></div>
-      <div><dt>Has won</dt><dd>Best Poster Award at AME Fall Homecoming 2026. Selected to receive the Ostrander Scholarship. <a href="cv.html#awards">See all awards</a></dd></div>
       <div><dt>Has worked with</dt><dd>Oak Ridge National Laboratory, NREL, and the University of Illinois Chicago</dd></div>
-      <div><dt>Has published</dt><dd>Four first-author journal articles</dd></div>
     </dl>
   </div>
 </section>
@@ -93,18 +149,15 @@
   </div>
 </section>
 
-<section class="spread sun amber">
-  <div>
-    <h2>Hours of simulation, answered in milliseconds.</h2>
-    <div class="say">
-      <p>How much heat does a solar receiver lose? I combined experiments on a real one with 3D simulation, then trained models on the simulations. They predict its heat loss with under 1% error, so engineers can check many cases without running a new simulation each time.</p>
-      <p><a href="https://ishraque2008-random-forest-heat-transfer-main-7jxm2v.streamlit.app">Try the web tool</a> or <a href="research.html#solar">see the experiment</a></p>
-    </div>
-  </div>
-  <figure>
-    <img src="images/solar-dish.webp" width="406" height="665" loading="lazy" alt="A tall solar concentrator dish on a golden steel frame, seen from the side under a clear blue sky.">
-    <figcaption>Photo: Dr. Shivam Kumar. From Borshon, Kumar, and Kedare, <i>Solar Energy</i> 319, 115201 (2026).</figcaption>
-  </figure>
+<section class="spread print white">
+  <h2>In print</h2>
+  <ul>
+    <li><span>2026</span><h3>Solar Energy</h3><p><a href="https://doi.org/10.1016/j.solener.2026.115201">Heat losses in upward-facing helical cavity receivers</a></p></li>
+    <li><span>2026</span><h3>Computational Materials Science</h3><p><a href="https://doi.org/10.1016/j.commatsci.2026.114628">Evolution of grain boundaries in multi-principal alloys</a></p></li>
+    <li><span>2025</span><h3>Advanced Materials Interfaces</h3><p><a href="https://doi.org/10.1002/admi.202500558">Deep learning analysis of battery interphase microstructures</a></p></li>
+    <li><span>2024</span><h3>npj Computational Materials</h3><p><a href="https://doi.org/10.1038/s41524-024-01461-w">Predicting column heights and composition in high-entropy oxides</a></p></li>
+  </ul>
+  <p class="more"><a href="publications.html">All papers, reports and presentations</a></p>
 </section>
 
 <section class="spread number-spread black">
@@ -115,22 +168,11 @@
   <div class="split-head">
     <h2><span class="unseen">34,321 </span>ways to drill for heat.</h2>
     <div class="say">
-      <p>A ground heat exchanger warms and cools a building through a field of boreholes. I generated and published an open library of <span class="nb">g-functions</span>, their thermal response, for 34,321 layouts. The number is drawn with one dot for each.</p>
+      <p>A ground heat exchanger warms and cools a building through a field of boreholes. At Oklahoma State, I contributed to our research group&rsquo;s open library of <span class="nb">g-functions</span>, their thermal response, for 34,321 layouts. The number is drawn with one dot for each.</p>
       <p>GLHEPro, the commercial design software I <span class="nb">co-developed</span>, went from 308 layouts to more than 34,000. Those 308 are the amber dots. More layouts mean a designer can pick one that fits the site.</p>
       <p><a href="research.html#software">See the software</a></p>
     </div>
   </div>
-</section>
-
-<section class="spread print white">
-  <h2>In print</h2>
-  <ul>
-    <li><span>2026</span><h3>Solar Energy</h3><p><a href="https://doi.org/10.1016/j.solener.2026.115201">Heat losses in upward-facing helical cavity receivers</a></p></li>
-    <li><span>2026</span><h3>Computational Materials Science</h3><p><a href="https://doi.org/10.1016/j.commatsci.2026.114628">Evolution of grain boundaries in multi-principal alloys</a></p></li>
-    <li><span>2025</span><h3>Advanced Materials Interfaces</h3><p><a href="https://doi.org/10.1002/admi.202500558">Deep learning analysis of battery interphase microstructures</a></p></li>
-    <li><span>2024</span><h3>npj Computational Materials</h3><p><a href="https://doi.org/10.1038/s41524-024-01461-w">Predicting column heights and composition in high-entropy oxides</a></p></li>
-  </ul>
-  <p class="more"><a href="publications.html">All papers, reports and presentations</a></p>
 </section>
 
 </main>
