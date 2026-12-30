@@ -41,7 +41,7 @@ The four tall pictures in `images/work/` (Selected work on the homepage) are cut
 - **Crystal** (`crystal.webp`, `counts.svg`): a multislice HAADF-STEM simulation (abTEM, 200 kV) of a five-metal spinel oxide nanoparticle, run for this site and colored amber. The numbers are the metal atoms in each column, counted from the same atomic model. It is not a figure from a paper.
 - **Wall of frames** (`frames.webp`, `answers.svg`): 60 simulated HRTEM frames and their label maps from the [project's sample data](https://github.com/vyurkivua/Deep-Learning-SEI-GBs), scaled down.
 - **Battery frame** (`frame.webp`, `frame-names.svg`): frame `Li2O-6-17_LiOH1-10_match9_0` from the same data. The names are set inside the labeled grains, along each grain's own lattice rows.
-- **34,321** (`number.png`, and `number-phone.png` for phones): exactly 34,321 dots, set as 286 x 120 and one more (156 x 220 and one more on phones). Large dots draw the number. 308 of them are amber.
+- **34,321** (`number.png`): exactly 34,321 dots, set as 286 x 120 and one more. Large dots draw the number. 308 of them are amber.
 - **Solar concentrator** (`solar-dish.webp`): Fig. 1(b) of the *Solar Energy* paper. Photo by Dr. Shivam Kumar.
 - **Paper pictures** (`images/papers/`): `oxides.webp` is cut from the crystal above, half image and half label. `solar.webp` is the solar concentrator photo on amber. `abstract-grain-boundaries.webp` is the graphical abstract on the paper's ScienceDirect page, whole and unchanged, © 2026 Elsevier B.V. `abstract-battery.webp` is the overview figure on the Deep-Learning-SEI code page, whole and unchanged.
 
